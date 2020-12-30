@@ -11,6 +11,13 @@
 
 #include <sys/asm.h>
 
+#if BYTE_ORDER != LITTLE_ENDIAN
+# error
+#endif
+
+#if defined(__riscv_zbb) && !(defined(PREFER_SIZE_OVER_SPEED) && defined(__OPTIMIZE_SIZE__))
+#include "strcmp-zbb.S"
+#else
 .text
 .globl strcmp
 .type  strcmp, @function
@@ -192,5 +199,6 @@ strcmp:
 .align 3
 mask:
 .dword 0x7f7f7f7f7f7f7f7f
+#endif
 #endif
 #endif
