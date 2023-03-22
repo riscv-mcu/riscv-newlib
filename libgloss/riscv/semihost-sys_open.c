@@ -11,12 +11,19 @@
 
 extern int errno;
 
+/* semihost mode see https://github.com/riscv/riscv-openocd/blob/d744207943ea8c6bde9f65db69e098fddbcd6011/src/target/semihosting_common.c#L86-L99 */
 #define SEMIHOST_MODE_R 0
+#define SEMIHOST_MODE_RB 1
 #define SEMIHOST_MODE_RPLUS 2
+#define SEMIHOST_MODE_RBPLUS 3
 #define SEMIHOST_MODE_W 4
+#define SEMIHOST_MODE_WB 5
 #define SEMIHOST_MODE_WPLUS 6
+#define SEMIHOST_MODE_WBPLUS 7
 #define SEMIHOST_MODE_A 8
+#define SEMIHOST_MODE_AB 9
 #define SEMIHOST_MODE_APLUS 10
+#define SEMIHOST_MODE_ABPLUS 11
 
 /* Open a file.  */
 int
@@ -26,23 +33,23 @@ _open (const char *name, int flags, ...)
   int mode;
   long data_block[3];
 
-  /* Work out mode from flags.  */
+  /* Work out mode from flags. Use binary mode by default */
   if ((flags & (O_RDONLY | O_WRONLY | O_RDWR)) == O_RDONLY)
-    mode = SEMIHOST_MODE_R;
+    mode = SEMIHOST_MODE_RB;
   else if ((flags & (O_WRONLY | O_CREAT | O_TRUNC))
 	   == (O_WRONLY | O_CREAT | O_TRUNC))
-    mode = SEMIHOST_MODE_W;
+    mode = SEMIHOST_MODE_WB;
   else if ((flags & (O_WRONLY | O_CREAT | O_APPEND))
 	   == (O_WRONLY | O_CREAT | O_APPEND))
-    mode = SEMIHOST_MODE_A;
+    mode = SEMIHOST_MODE_AB;
   else if ((flags & (O_RDWR | O_CREAT | O_TRUNC))
 	   == (O_RDWR | O_CREAT | O_TRUNC))
-    mode = SEMIHOST_MODE_WPLUS;
+    mode = SEMIHOST_MODE_WBPLUS;
   else if ((flags & (O_RDWR | O_CREAT | O_APPEND))
 	   == (O_RDWR | O_CREAT | O_APPEND))
-    mode = SEMIHOST_MODE_APLUS;
+    mode = SEMIHOST_MODE_ABPLUS;
   else if (flags & O_RDWR)
-    mode = SEMIHOST_MODE_RPLUS;
+    mode = SEMIHOST_MODE_RBPLUS;
   else
     {
       errno = EINVAL;
