@@ -56,6 +56,7 @@ multilibtool_LIBRARIES += %D%/libsemihost.a
 	%D%/sys_getcwd.c \
 	%D%/sys_getpid.c \
 	%D%/sys_kill.c \
+	%D%/sys_times.c \
 	%D%/sys_utime.c \
 	%D%/sys_wait.c \
 	%D%/semihost-sys_close.c \
@@ -63,6 +64,7 @@ multilibtool_LIBRARIES += %D%/libsemihost.a
 	%D%/semihost-sys_fdtable.c \
 	%D%/semihost-sys_fstat.c \
 	%D%/semihost-sys_ftime.c \
+	%D%/semihost-sys_gettimeofday.c \
 	%D%/semihost-sys_isatty.c \
 	%D%/semihost-sys_link.c \
 	%D%/semihost-sys_lseek.c \
