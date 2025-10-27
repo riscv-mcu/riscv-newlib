@@ -9,9 +9,9 @@
 
 /* Get the current time.  Only relatively correct.  */
 int
-_gettimeofday(struct timeval *tp, void *tzp)
+_gettimeofday(struct timeval *tp, void *tzvp)
 {
-  struct timezone *tzp = tzvp;
+  struct timezone *tzp = (struct timezone *)tzvp;
   if (tp)
     {
       /* Ask the host for the seconds since the Unix epoch.  */
