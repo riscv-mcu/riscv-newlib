@@ -35,6 +35,7 @@
 
 #include <math.h>
 #include "math_config.h"
+#include "riscv_math.h"
 
 #if HAVE_FAST_FMA
 
